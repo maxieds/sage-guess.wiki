@@ -9,23 +9,26 @@ I'm still in the process of creating a new experimental Sage package to install 
 
 ## Summary of the sage-guess Package Files
 
-| **File Number:** | **Source File:**                    | **Description:** | **Included Test Files:**        |
+| **File Number:** | **Source File:**                    | **Description:** | **Included Repo Test Files:**        |
 |:------------------:|:-----------------------------------:|------------------|:-------------------------------:|
 | 1                  | `ColorizeString.py`                 | Defines print functions for ANSI-formatted printing to a terminal. | `test-colorize-printing.sage`   |
 | 2                  | `GuessConfig.py`                    | Package constants and a few small shared utility functions. |                                 |
 | 3                  | `GuessingFormulasForSequences.py`   | Python wrappers around the `FriCAS` GuessingFormulasForSequences package. |                                 |
-| 4                  | `Guess.py`                          |                  | `test-guess.sage`               |
-| 5                  | `SearchSequenceFactors.py`          |                  |                                 |
-| 6                  | `SequenceElement.py`                |                  |                                 |
-| 7                  | `SpecialSequences.py`               |                  |                                 |
+| 4                  | `Guess.py`                          | Definitions of the colaborative sequence formula guessing routines in Sage (and some newly added routines to handle factors of otherwise difficult to recognize special sequences). | `test-guess.sage`               |
+| 5                  | `SearchSequenceFactors.py`          | Implements a data structure for factorization-based searches of special factors of an (a sequence of) integer (integers). |                                 |
+| 6                  | `SequenceElement.py`                | Implements classes for sequence elements, sequence generators, and related utility classes. |                                 |
+| 7                  | `SpecialSequences.py`               | Implements several well-known triangular sequences in two indices and a couple of other special function forms that are still not stock in Sage. Also defines the `SeqGen_*` objects used to denote special sequence factors in the main guessing routine in `Guess.py`. |                                 |
 
 ## Approach to Writing the Package
+
+The idea in writing the main package `guess(sequence, ...)` routine was to identify difficult to recognize special sequences factors by factorization-based searches and then pass the comparatively simpler remaining sequence elements into existing packages that are already suited to guess formulas for them. This approach is similar to the factorization-based approach used in the polynomial sequence formula recognition package for Sage and Mathematica described [here](https://arxiv.org/abs/1609.07301). In other words, we define wrapper functions around existing sequence recognition packages and functions from FriCAS and Sage to parse the "remainder sequences" and implemented a new set of integer-factorization-based searches for user-specified special sequence factors in the input sequence. 
+The next sections explain the usage of both the wrapper functions around the existing software and the usage of the new `guess(sequence, ...)` functionality in our package by example. 
 
 # Wrappers Around Existing Packages and Guessing Functions
 
 ## The FriCAS GuessingFormulasForSequences Package
 
-The `sage-guess` package provides wrappers around the `FriCAS` sequence formula [guessing package](http://axiom-wiki.newsynthesis.org/GuessingFormulasForSequences) which bundle and handle translating `FriCAS` types to Sage types. We provide an example below to document the usage of these wrapper functions in Python: 
+The `sage-guess` package provides wrappers around the FriCAS sequence formula [guessing package](http://axiom-wiki.newsynthesis.org/GuessingFormulasForSequences) which bundle and handle translating FriCAS types to Sage types. We provide an example below to document the usage of these wrapper functions in Python: 
 
 ```sage
     sage: from GuessingFormulasForSequences import *
