@@ -9,11 +9,35 @@ I'm still in the process of creating a new experimental Sage package to install 
 
 ## Summary of the sage-guess Package Files
 
+| **File Number:** | **Source File:**                    | **Description:** | **Included Test Files:**        |
+|:------------------:|:-----------------------------------:|------------------|:-------------------------------:|
+| 1                  | `ColorizeString.py`                 | Defines print functions for ANSI-formatted printing to a terminal. | `test-colorize-printing.sage`   |
+| 2                  | `GuessConfig.py`                    | Package constants and a few small shared utility functions. |                                 |
+| 3                  | `GuessingFormulasForSequences.py`   | Python wrappers around the `FriCAS` GuessingFormulasForSequences package. |                                 |
+| 4                  | `Guess.py`                          |                  | `test-guess.sage`               |
+| 5                  | `SearchSequenceFactors.py`          |                  |                                 |
+| 6                  | `SequenceElement.py`                |                  |                                 |
+| 7                  | `SpecialSequences.py`               |                  |                                 |
+
 ## Approach to Writing the Package
 
 # Wrappers Around Existing Packages and Guessing Functions
 
 ## The FriCAS GuessingFormulasForSequences Package
+
+The `sage-guess` package provides wrappers around the `FriCAS` sequence formula [guessing package](http://axiom-wiki.newsynthesis.org/GuessingFormulasForSequences) which bundle and handle translating `FriCAS` types to Sage types. We provide an example below to document the usage of these wrapper functions in Python: 
+
+```sage
+    sage: from GuessingFormulasForSequences import *
+    sage: sm = GuessingFormulasForSeqs.guess([1, 4, 9, 16, 25, 36, 49])
+    sage: sm[0].print_summary()
+       >> Sequence Formula:  n^2 + 2*n + 1
+    sage: func = sm[0].get_functor()
+    sage: n = var('n'); factor(func(n))
+    (n + 1)^2
+    sage: func(3)
+    16
+``` 
 
 ## Searching the OEIS Database in Sage
 
